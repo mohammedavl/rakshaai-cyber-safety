@@ -1,79 +1,68 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RakshaAI — Cyber Safety for India</title>
-<meta name="description" content="Check scam SMS, links and QR codes. Protect your family from cyber fraud.">
+<title>RakshaAI — Cyber Safety for India</title><meta name="description" content="Check scam SMS, links, QR, UPI ID, phone numbers and passwords. Protect family from cyber fraud.">
+<meta name="theme-color" content="#07111f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#07111f;color:#eaf2ff}
-a{color:#5eead4}header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#07111fee;backdrop-filter:blur(8px);z-index:5}
+a{color:#5eead4}header{padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:#07111fee;backdrop-filter:blur(8px);z-index:5}
 .logo{font-weight:900;font-size:24px}.logo span{color:#2dd4bf}.btn{background:#14b8a6;color:#04201c;border:0;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
-.btn2{background:#13263f;color:#eaf2ff;border:1px solid #2b4a6b}
-.hero{padding:56px 5% 30px;text-align:center;background:radial-gradient(700px 320px at 50% 0,#0f766e55,transparent)}
-h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:10px 0}h1 span{color:#2dd4bf}.sub{color:#a9bed6;max-width:720px;margin:auto;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:24px 5%}
-.card{background:#0d1d31;border:1px solid #1e3a56;border-radius:18px;padding:22px}
-textarea,input{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a6b;background:#071627;color:#fff;margin:10px 0;font:inherit}
-.result{margin-top:14px;padding:14px;border-radius:12px;background:#13263f;display:none;white-space:pre-wrap}
-.risk-high{border-left:6px solid #f87171}.risk-med{border-left:6px solid #fbbf24}.risk-low{border-left:6px solid #34d399}
-.price{font-size:36px;font-weight:900}.pop{border-color:#2dd4bf;transform:scale(1.02)}li{margin:8px 0;color:#c6d6ea}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}.stat b{font-size:30px;display:block;color:#2dd4bf}
-footer{padding:30px 5%;color:#8aa3bd;text-align:center}small{color:#8aa3bd}
-@media(max-width:600px){.stats{grid-template-columns:1fr}}
+.btn2{background:#13263f;color:#eaf2ff;border:1px solid #2b4a6b}.hero{padding:52px 5% 28px;text-align:center;background:radial-gradient(700px 320px at 50% 0,#0f766e55,transparent)}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:10px 0}h1 span{color:#2dd4bf}.sub{color:#a9bed6;max-width:760px;margin:auto;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:24px 5%}.card{background:#0d1d31;border:1px solid #1e3a56;border-radius:18px;padding:22px}
+textarea,input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a6b;background:#071627;color:#fff;margin:10px 0;font:inherit}
+.result{margin-top:14px;padding:14px;border-radius:12px;background:#13263f;display:none;white-space:pre-wrap}.risk-high{border-left:6px solid #f87171}.risk-med{border-left:6px solid #fbbf24}.risk-low{border-left:6px solid #34d399}
+.price{font-size:36px;font-weight:900}.pop{border-color:#2dd4bf}li{margin:8px 0;color:#c6d6ea}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}.stat b{font-size:30px;display:block;color:#2dd4bf}
+footer{padding:30px 5%;color:#8aa3bd;text-align:center}small{color:#8aa3bd}nav a{margin:0 6px;text-decoration:none}
+@media(max-width:600px){.stats{grid-template-columns:1fr}nav{display:none}}
 </style></head><body>
-<header><div class="logo">🛡️ Raksha<span>AI</span></div><a class="btn" href="#pricing">Protect Family</a></header>
-<section class="hero"><div>🇮🇳 Made for India • Hindi / English</div><h1>Scam aaya?<br><span>Check karo, paisa bachao.</span></h1>
-<p class="sub">Paste any suspicious SMS, link or QR text. RakshaAI instantly warns you before you click, pay or share OTP.</p>
+<header><div class="logo">🛡️ Raksha<span>AI</span></div><nav><a href="#checker">Checker</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy</a></nav><span><button class="btn btn2" id="installBtn" hidden>Install App</button> <a class="btn" href="#pricing">Protect Family</a></span></header>
+<section class="hero"><div>🇮🇳 Made for India • Hindi / English • Installable App</div><h1>Scam aaya?<br><span>Check karo, paisa bachao.</span></h1>
+<p class="sub">Paste suspicious SMS, link, QR, UPI ID or phone number. RakshaAI warns before you click, pay or share OTP. Works offline after install.</p>
 <p><a class="btn" href="#checker">Check Free Now</a> <a class="btn btn2" href="#dashboard">My Dashboard</a></p></section>
 
 <section class="grid" id="checker">
-<div class="card"><h2>📩 Scam SMS / WhatsApp Checker</h2><textarea id="sms" rows="5" placeholder="Paste message: Your KYC expired, click link and share OTP..."></textarea>
-<button class="btn" onclick="checkSMS()">Check Message</button><div id="smsOut" class="result"></div></div>
-
-<div class="card"><h2>🔗 Link Checker</h2><input id="link" placeholder="https://example.com/offer">
-<button class="btn" onclick="checkLink()">Check Link</button><div id="linkOut" class="result"></div>
-<p><small>Tip: Never enter bank/UPI PIN on a link sent by SMS.</small></p></div>
-
-<div class="card"><h2>▦ QR Code Checker</h2><textarea id="qr" rows="4" placeholder="Paste QR text / UPI ID from QR"></textarea>
-<input type="file" id="qrFile" accept="image/*">
-<button class="btn" onclick="checkQR()">Check QR</button><div id="qrOut" class="result"></div>
-<p><small>Remember: Receiving money never needs UPI PIN.</small></p></div>
-
-<div class="card"><h2>🚨 Breach Alert Demo</h2><input id="email" type="email" placeholder="you@example.com">
-<button class="btn" onclick="checkBreach()">Check Email</button><div id="breachOut" class="result"></div>
-<p><small>Demo check only — email is not sent or stored on any server.</small></p></div>
+<div class="card"><h2>📩 Scam SMS / WhatsApp</h2><textarea id="sms" rows="5" placeholder="Paste message..."></textarea><button class="btn" onclick="checkSMS()">Check Message</button><div id="smsOut" class="result"></div></div>
+<div class="card"><h2>🔗 Link Checker</h2><input id="link" placeholder="https://example.com/offer"><button class="btn" onclick="checkLink()">Check Link</button><div id="linkOut" class="result"></div><p><small>Never enter bank/UPI PIN on SMS link.</small></p></div>
+<div class="card"><h2>▦ QR Checker</h2><textarea id="qr" rows="4" placeholder="Paste QR text / UPI ID"></textarea><input type="file" id="qrFile" accept="image/*"><button class="btn" onclick="checkQR()">Check QR</button><div id="qrOut" class="result"></div><p><small>Receiving money never needs UPI PIN.</small></p></div>
+<div class="card"><h2>💸 UPI ID Checker</h2><input id="upi" placeholder="name@okbank / 9876543210@paytm"><button class="btn" onclick="checkUPI()">Check UPI</button><div id="upiOut" class="result"></div></div>
+<div class="card"><h2>📞 Scam Call Number</h2><input id="phone" placeholder="+91 98765 43210"><button class="btn" onclick="checkPhone()">Check Number</button><div id="phoneOut" class="result"></div><p><small>Bank kabhi OTP/PIN call par nahi maangta.</small></p></div>
+<div class="card"><h2>🔐 Password Strength</h2><input id="pwd" type="password" placeholder="Test password (not stored)"><button class="btn" onclick="checkPwd()">Check Password</button><div id="pwdOut" class="result"></div></div>
+<div class="card"><h2>🌐 Website Safety Scan</h2><input id="site" placeholder="yourshop.in"><button class="btn" onclick="checkSite()">Scan Website</button><div id="siteOut" class="result"></div><p><small>Basic public check. Full shop audit in Shop plan.</small></p></div>
+<div class="card"><h2>🚨 Breach Alert</h2><input id="email" type="email" placeholder="you@example.com"><button class="btn" onclick="checkBreach()">Check Email</button><div id="breachOut" class="result"></div><p><small>Email device par hi rehta hai, server par nahi bheja jata.</small></p></div>
 </section>
 
 <section class="grid" id="dashboard"><div class="card" style="grid-column:1/-1"><h2>📊 My Safety Dashboard</h2>
 <div class="stats"><div class="stat"><b id="total">0</b>Total Checks</div><div class="stat"><b id="danger">0</b>Dangers Blocked</div><div class="stat"><b id="score">100</b>Safety Score</div></div>
-<h3>Recent checks</h3><ul id="recent"><li>No checks yet</li></ul>
-<button class="btn btn2" onclick="resetDash()">Reset Dashboard</button></div></section>
+<h3>Recent checks</h3><ul id="recent"><li>No checks yet</li></ul><button class="btn btn2" onclick="resetDash()">Reset</button> <button class="btn btn2" onclick="shareApp()">Share with Family</button></div></section>
 
-<section class="grid">
-<div class="card"><h3>👨‍👩‍👧 Family Protection</h3><p>Parents ke phone par scam warning, weekly safety report.</p></div>
-<div class="card"><h3>🏪 Shop Protection</h3><p>Fake payment screenshot, QR fraud aur website security scan.</p></div>
-<div class="card"><h3>🆘 Fraud Ho Gaya?</h3><p>Turant bank ko call karo, UPI block karo, cybercrime.gov.in par report karo ya 1930 dial karo.</p></div>
+<section class="grid" id="services">
+<div class="card"><h3>👨‍👩‍👧 Family Protection</h3><p>Parents ke liye scam warning, weekly safety report, 5 members.</p></div>
+<div class="card"><h3>🏪 Shop Protection</h3><p>Fake payment, QR fraud, website security scan, staff training.</p></div>
+<div class="card"><h3>🎓 Cyber Training</h3><p>Students/employees ke liye 1-hour online scam-awareness session.</p></div>
+<div class="card"><h3>🔎 Website Pen-Test</h3><p>Authorised website security testing + report + fix guidance. Written permission required.</p></div>
+<div class="card"><h3>🆘 Fraud Ho Gaya?</h3><p>Bank call, UPI block, <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a> report, ya <a href="tel:1930">1930</a> dial karo.</p></div>
+<div class="card"><h3>✅ Safety Checklist</h3><ul><li>2-step verification ON</li><li>Unique password har account</li><li>OTP/PIN kabhi share nahi</li><li>App sirf Play/App Store se</li></ul></div>
 </section>
 
 <section class="grid" id="pricing">
-<div class="card"><h3>Free</h3><div class="price">₹0</div><ul><li>10 checks/day</li><li>SMS + Link checker</li></ul><a class="btn btn2" href="#checker">Start Free</a></div>
-<div class="card pop"><h3>⭐ Family</h3><div class="price">₹99<small>/month</small></div><ul><li>5 family members</li><li>Unlimited checks</li><li>Breach alerts</li><li>Weekly report</li></ul><a class="btn" target="_blank" href="https://wa.me/916362513206?text=I%20want%20RakshaAI%20Family%20Plan%20Rs99">Start on WhatsApp</a></div>
-<div class="card"><h3>Shop</h3><div class="price">₹199<small>/month</small></div><ul><li>QR fraud protection</li><li>Website security scan</li><li>Staff training</li></ul><a class="btn btn2" target="_blank" href="https://wa.me/916362513206?text=I%20want%20RakshaAI%20Shop%20Plan%20Rs199">Start on WhatsApp</a></div>
+<div class="card"><h3>Free</h3><div class="price">₹0</div><ul><li>All basic checkers</li><li>Dashboard</li><li>Offline app</li></ul><a class="btn btn2" href="#checker">Start Free</a></div>
+<div class="card pop"><h3>⭐ Family</h3><div class="price">₹99<small>/month</small></div><ul><li>5 family members</li><li>Breach alerts</li><li>Weekly report</li><li>Priority WhatsApp support</li></ul><a class="btn" target="_blank" rel="noopener" href="https://wa.me/916362513206?text=I%20want%20RakshaAI%20Family%20Plan%20Rs99">Start on WhatsApp</a></div>
+<div class="card"><h3>Shop</h3><div class="price">₹199<small>/month</small></div><ul><li>QR/payment fraud protection</li><li>Website security scan</li><li>Staff training</li></ul><a class="btn btn2" target="_blank" rel="noopener" href="https://wa.me/916362513206?text=I%20want%20RakshaAI%20Shop%20Plan%20Rs199">Start on WhatsApp</a></div>
+<div class="card"><h3>Business Audit</h3><div class="price">₹4,999<small> onwards</small></div><ul><li>Authorised website pen-test</li><li>Detailed report</li><li>Fix guidance + retest</li></ul><a class="btn btn2" target="_blank" rel="noopener" href="https://wa.me/916362513206?text=I%20want%20RakshaAI%20Business%20Security%20Audit">Book Audit</a></div>
 </section>
-<footer>RakshaAI by Mohammed • Bengaluru, India<br><small>Demo MVP. Always verify with your bank. Never share OTP, PIN or password with anyone.</small></footer>
-
+<footer>RakshaAI by Mohammed • India<br><a href="privacy.html">Privacy Policy</a> • <a href="terms.html">Terms</a><br><small>Guidance tool only, not bank/police. Always verify officially. Never share OTP/PIN/password.</small></footer>
 <script>
 // === LOGIC START ===
 const SHORTENERS=['bit.ly','tinyurl.com','t.co','goo.gl','rb.gy','cutt.ly','shorturl.at'];
-function analyzeText(t){
- t=(t||'').toLowerCase();let score=0,reasons=[];
+function analyzeText(t){t=(t||'').toLowerCase();let score=0,reasons=[];
  const rules=[[/otp|pin|cvv|password/,'Asks for OTP/PIN/password',35],[/kyc|account.*(block|suspend|freeze)|debit card.*block/,'Bank/KYC threat',25],
  [/urgent|immediately|within \d+ (hour|minute)|last chance|expire/,'Urgency pressure',15],[/prize|lottery|won|winner|free money|cashback.*claim/,'Prize/free money bait',25],
- [/click|tap here|verify now|update now/,'Pushes to click/verify',10],[/upi|paytm|phonepe|gpay|google pay/,'Mentions UPI/payment',8]];
+ [/click|tap here|verify now|update now/,'Pushes to click/verify',10],[/upi|paytm|phonepe|gpay|google pay/,'Mentions UPI/payment',8],
+ [/anydesk|teamviewer|screen share|remote access/,'Remote-access app trap',40],[/job.*(fee|deposit)|registration fee/,'Job fee scam sign',30]];
  for(const[re,msg,pts]of rules)if(re.test(t)){score+=pts;reasons.push(msg)}
  for(const s of SHORTENERS)if(t.includes(s)){score+=25;reasons.push('Shortened hidden link: '+s);break}
  if(/https?:\/\/\d+\.\d+\.\d+\.\d+/.test(t)){score+=30;reasons.push('Link uses raw IP address')}
- return{score:Math.min(score,100),reasons};
-}
-function analyzeURL(raw){
- let score=0,reasons=[];raw=(raw||'').trim();if(!raw)return{score:0,reasons:['Empty link']};
+ return{score:Math.min(score,100),reasons}}
+function analyzeURL(raw){let score=0,reasons=[];raw=(raw||'').trim();if(!raw)return{score:0,reasons:['Empty link']};
  let u;try{u=new URL(raw.includes('://')?raw:'https://'+raw)}catch(e){return{score:60,reasons:['Invalid / broken link format']}}
  const host=u.hostname.toLowerCase();
  if(u.protocol!=='https:'){score+=20;reasons.push('Not secure (no HTTPS)')}
@@ -83,36 +72,61 @@ function analyzeURL(raw){
  if(raw.includes('@')){score+=25;reasons.push('Contains @ trick')}
  if((host.match(/-/g)||[]).length>=3){score+=15;reasons.push('Many hyphens in domain')}
  const brands=['sbi','hdfc','icici','paytm','phonepe','amazon','flipkart','google','microsoft'];
- for(const b of brands){if(host.includes(b)&&!host.endsWith(b+'.com')&&!host.endsWith(b+'.in')&&!host.endsWith(b+'.co.in')){score+=35;reasons.push('Imitates brand: '+b);break}}
+ for(const b of brands){if(host.includes(b)&&!host.endsWith(b+'.com')&&!host.endsWith(b+'.in')&&!host.endsWith(b+'.co.in')){score+=50;reasons.push('Imitates brand: '+b);break}}
  const a=analyzeText(raw);score+=Math.round(a.score/2);reasons.push(...a.reasons);
- return{score:Math.min(score,100),reasons:[...new Set(reasons)]};
-}
-function verdict(score){return score>=50?['🔴 HIGH RISK — Do NOT click/pay/share OTP','risk-high']:score>=25?['🟡 SUSPICIOUS — Verify from official app/number first','risk-med']:['🟢 Looks safer — still stay alert','risk-low']}
+ return{score:Math.min(score,100),reasons:[...new Set(reasons)]}}
+function analyzeUPI(v){v=(v||'').trim().toLowerCase();if(!/^[a-z0-9._-]{2,}@[a-z]{2,}$/.test(v))return{score:70,reasons:['Invalid UPI ID format']};
+ let score=10,reasons=['Valid UPI format — payment se pehle naam verify karo'];
+ if(/refund|cashback|prize|support|helpline|kyc/.test(v)){score+=45;reasons.push('Suspicious words in UPI ID')}
+ if(/^\d{10}@/.test(v)){score+=10;reasons.push('Phone-number UPI — receiver naam dhyaan se dekho')}
+ return{score,reasons}}
+function analyzePhone(v){const d=(v||'').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+ if(!/^[6-9]\d{9}$/.test(d))return{score:60,reasons:['Not a valid Indian mobile number']};
+ let score=15,reasons=['Valid Indian mobile format','Unknown number par OTP/PIN kabhi mat do'];
+ if(/^(\d)\1{9}$/.test(d)){score+=40;reasons.push('Fake-looking repeated number')}
+ return{score,reasons}}
+function analyzePassword(p){p=p||'';let s=0,r=[];
+ if(p.length>=12)s+=30;else if(p.length>=8)s+=18;else r.push('Use 12+ characters');
+ if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s+=20;else r.push('Mix upper + lower case');
+ if(/\d/.test(p))s+=20;else r.push('Add numbers');
+ if(/[^A-Za-z0-9]/.test(p))s+=20;else r.push('Add symbol like @ # !');
+ if(/password|12345|qwerty|india|mohammed/i.test(p)){s-=30;r.push('Common/guessable word')}
+ s=Math.max(0,Math.min(100,s));return{score:100-s,reasons:r.length?r:['Strong password — har account me alag rakho']}}
+function verdict(score){return score>=50?['🔴 HIGH RISK — Do NOT click/pay/share OTP','risk-high']:score>=25?['🟡 SUSPICIOUS — Verify officially first','risk-med']:['🟢 Looks safer — still stay alert','risk-low']}
 // === LOGIC END ===
-let state=JSON.parse(localStorage.getItem('raksha')||'{"total":0,"danger":0,"recent":[]}');
-function save(){localStorage.setItem('raksha',JSON.stringify(state));render()}
-function render(){total.textContent=state.total;danger.textContent=state.danger;score.textContent=Math.max(0,100-state.danger*5);
- recent.innerHTML=state.recent.length?state.recent.slice(0,5).map(r=>`<li>${r}</li>`).join(''):'<li>No checks yet</li>'}
-function show(id,type,res){
- const[v,cls]=verdict(res.score),el=document.getElementById(id);
- el.className='result '+cls;el.style.display='block';
+let state;try{state=JSON.parse(localStorage.getItem('raksha')||'null')}catch(e){state=null}
+if(!state||typeof state.total!=='number')state={total:0,danger:0,recent:[]};
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem('raksha',JSON.stringify(state))}catch(e){}render()}
+function render(){$('total').textContent=state.total;$('danger').textContent=state.danger;$('score').textContent=Math.max(0,100-state.danger*5);
+ $('recent').innerHTML=state.recent.length?state.recent.slice(0,5).map(r=>{const li=document.createElement('li');li.textContent=r;return li.outerHTML}).join(''):'<li>No checks yet</li>'}
+function show(id,type,res){const[v,cls]=verdict(res.score),el=$(id);el.className='result '+cls;el.style.display='block';
  el.textContent=v+`\nRisk score: ${res.score}/100`+(res.reasons.length?'\n• '+res.reasons.join('\n• '):'\n• No common scam signs found');
- state.total++;if(res.score>=50)state.danger++;
- state.recent.unshift(`${new Date().toLocaleTimeString()} — ${type}: ${res.score}/100`);save();
-}
-function checkSMS(){const v=sms.value.trim();if(!v)return alert('Paste a message first');show('smsOut','SMS',analyzeText(v))}
-function checkLink(){const v=link.value.trim();if(!v)return alert('Paste a link first');show('linkOut','Link',analyzeURL(v))}
-function checkQR(){const v=qr.value.trim();if(!v)return alert('Paste QR text or choose QR image');
- let r=analyzeText(v);if(v.toLowerCase().startsWith('upi://')){r.score=Math.min(100,r.score+20);r.reasons.push('UPI payment QR — verify name & amount before PIN')}
- if(/https?:\/\//i.test(v)){const u=analyzeURL(v.match(/https?:\/\/\S+/i)[0]);r.score=Math.max(r.score,u.score);r.reasons=[...new Set([...r.reasons,...u.reasons])]}
+ state.total++;if(res.score>=50)state.danger++;state.recent.unshift(`${new Date().toLocaleTimeString()} — ${type}: ${res.score}/100`);save()}
+function need(v,msg){if(!v.trim()){alert(msg);return true}return false}
+function checkSMS(){if(!need($('sms').value,'Paste a message first'))show('smsOut','SMS',analyzeText($('sms').value))}
+function checkLink(){if(!need($('link').value,'Paste a link first'))show('linkOut','Link',analyzeURL($('link').value))}
+function checkQR(){const v=$('qr').value;if(need(v,'Paste QR text or choose QR image'))return;let r=analyzeText(v);
+ if(v.toLowerCase().startsWith('upi://')){r.score=Math.min(100,r.score+20);r.reasons.push('UPI payment QR — verify name & amount before PIN')}
+ const m=v.match(/https?:\/\/\S+/i);if(m){const u=analyzeURL(m[0]);r.score=Math.max(r.score,u.score);r.reasons=[...new Set([...r.reasons,...u.reasons])]}
  show('qrOut','QR',r)}
-function checkBreach(){const v=email.value.trim(),el=breachOut;el.style.display='block';
+function checkUPI(){if(!need($('upi').value,'Enter UPI ID'))show('upiOut','UPI',analyzeUPI($('upi').value))}
+function checkPhone(){if(!need($('phone').value,'Enter phone number'))show('phoneOut','Phone',analyzePhone($('phone').value))}
+function checkPwd(){if(!need($('pwd').value,'Enter password to test')){show('pwdOut','Password',analyzePassword($('pwd').value));$('pwd').value=''}}
+function checkSite(){if(!need($('site').value,'Enter website'))return;const r=analyzeURL($('site').value);
+ r.reasons.push('Full audit: HTTPS, headers, outdated software, login security — Shop/Business plan');show('siteOut','Website',r)}
+function checkBreach(){const v=$('email').value.trim(),el=$('breachOut');el.style.display='block';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){el.className='result risk-med';el.textContent='🟡 Enter a valid email';return}
- el.className='result risk-low';el.textContent='🟢 Demo: No breach check sent to server.\nNext step in paid plan: real breach monitoring + instant alert.\nAbhi ke liye: strong unique password + 2-step verification ON karo.'}
-qrFile.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
- if(!('BarcodeDetector'in window)){alert('QR image scan not supported in this browser. Paste QR text instead.');return}
+ el.className='result risk-low';el.textContent='🟢 Email server par nahi bheja gaya.\nFamily plan: breach monitoring + instant alert.\nAbhi: strong unique password + 2-step verification ON karo.'}
+$('qrFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+ if(!('BarcodeDetector'in window)){alert('QR image scan not supported here. Paste QR text.');return}
  try{const bmp=await createImageBitmap(f);const codes=await new BarcodeDetector({formats:['qr_code']}).detect(bmp);
-  if(codes.length){qr.value=codes[0].rawValue;checkQR()}else alert('No QR found in image')}catch(err){alert('Could not read QR image. Paste QR text instead.')}});
+ if(codes.length){$('qr').value=codes[0].rawValue;checkQR()}else alert('No QR found in image')}catch(err){alert('Could not read QR image. Paste QR text.')}});
 function resetDash(){state={total:0,danger:0,recent:[]};save()}
+async function shareApp(){const data={title:'RakshaAI',text:'Scam check karo, paisa bachao — RakshaAI',url:location.href};
+ if(navigator.share)try{await navigator.share(data)}catch(e){}else{try{await navigator.clipboard.writeText(location.href);alert('Link copied')}catch(e){alert(location.href)}}}
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});
+$('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('installBtn').hidden=true}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
 </script></body></html>
